@@ -367,6 +367,13 @@ class Credentials(credentials.ReadOnlyScoped, credentials.CredentialsWithQuotaPr
             )
 
         scopes = self._scopes if self._scopes is not None else self._default_scopes
+        if scopes is None:
+            _LOGGER.debug(
+                "No scopes set on credentials during token refresh. If you are using "
+                "Vertex AI or other Google Cloud APIs via Application Default Credentials, "
+                "you may need to re-run: gcloud auth application-default login "
+                "--scopes=https://www.googleapis.com/auth/cloud-platform"
+            )
         # Use refresh handler if available and no refresh token is
         # available. This is useful in general when tokens are obtained by calling
         # some external process on demand. It is particularly useful for retrieving

@@ -227,7 +227,11 @@ def _obtain_rapt(request, access_token, requested_scopes):
         if not is_interactive():
             raise exceptions.ReauthFailError(
                 "Reauthentication challenge could not be answered because you are not"
-                " in an interactive session."
+                " in an interactive session. To reauthenticate, run:\n\n"
+                "    gcloud auth application-default login"
+                " --scopes=https://www.googleapis.com/auth/cloud-platform\n\n"
+                "If you are using Vertex AI or other Google Cloud APIs, make sure"
+                " to include the cloud-platform scope."
             )
 
         msg = _run_next_challenge(msg, request, access_token)
